@@ -12,7 +12,7 @@ R script for monitoring and visualising population trends in Antarctic pygosceli
 
 ## Statistical approach
 
-Trend analysis compares a **recent period** (last 3 years) against a **historical period** (3–10 years prior to the latest survey) using a negative binomial mixed model (`glmer.nb`) with site as a random intercept. Marginal means are estimated via `emmeans`. Results significant at p < 0.05 are flagged with `**` in output figures.
+Trend analysis compares a **recent period** (last 5 years) against a **historical period** (5 years prior to the recent period) using a negative binomial mixed model (`glmer.nb`) with site as a random intercept. Marginal means are estimated via `emmeans`. Results significant at p < 0.05 are flagged with `**` in output figures.
 
 ## Requirements
 
@@ -28,7 +28,7 @@ On first run the script downloads `MAPPPD_AllCounts.csv` automatically and reuse
 Rscript penguin_trend_analysis.R
 ```
 
-Produces one SVG figure per CCAMLR region (e.g. `penguins_recent_change_48.1.svg`), faceted by species and count type, showing model-adjusted mean counts with 95% CIs and annotated percentage change.
+Produces one SVG figure per CCAMLR region (e.g. `penguins_recent_change_48.1.svg`), faceted by species and count type, showing model-adjusted mean counts with 95% CIs and annotated percentage change. Bubble maps can be produced to visualize population trends on a map. Site-level trajectories can also be plotted using a GAM.
 
 ## Data source
 
