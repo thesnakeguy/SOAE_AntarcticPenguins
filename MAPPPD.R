@@ -370,7 +370,7 @@ site_plot <- wrap_plots(plots, ncol = 1, heights = heights) +
     theme    = theme(plot.title = element_text(face = "bold", size = 14))
   )
 
-# ggsave("site_level_trends.png", site_plot, width = 12, height = 14, dpi = 300)
+ggsave("site_level_trends.png", site_plot, width = 12, height = 14, dpi = 300)
 
 ###################################
 ### 4. Recent trends: mixed model  ####
@@ -381,9 +381,10 @@ site_plot <- wrap_plots(plots, ncol = 1, heights = heights) +
 # ------------------------------------------------------------------
 
 # Statistical test (5 most recent yrs vs 5 prior to that)
+window_size <- 5
 latest           <- max(pengs_yearly$year[!is.na(pengs_yearly$max_count)])
-recent_years     <- (latest - 4):latest
-historical_years <- (latest - 9):(latest - 5)   # window midpoints are exactly 5 years apart
+recent_years     <- (latest - (window_size-1)):latest
+historical_years <- (latest - (2*window_size-1)):(latest - window_size)   # window midpoints are exactly 5 years apart
 
 # Options
 min_sites         <- 5      # random-effect variance is unreliable with very few sites
